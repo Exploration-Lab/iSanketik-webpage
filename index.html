@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="iSanketik: Towards a Multi-Level Benchmark for Sign Language Processing">
+<meta property="og:description" content="Nine tasks, video, pose, code and baselines for Indian Sign Language. WACV 2027.">
+<meta property="og:type" content="website">
+<title>iSanketik: A Multi-Level Benchmark for Sign Language Processing</title>
+<meta name="description" content="iSanketik is a multimodal, multilingual benchmark for Indian Sign Language: nine tasks, 233K ISL–English and 48K ISL–Hindi video–sentence pairs, pose data, code and baselines. WACV 2027.">
+<meta name="theme-color" content="#ffffff">
+<!-- Read by Google Scholar and reference managers -->
+<meta name="citation_title" content="iSanketik: Towards a Multi-Level Benchmark for Sign Language Processing">
+<meta name="citation_author" content="Singh, Sanjeet">
+<meta name="citation_author" content="Joshi, Abhinav">
+<meta name="citation_author" content="Pujara, Khushi">
+<meta name="citation_author" content="Dattatreya, Pokala">
+<meta name="citation_author" content="Upadhyay, Ashish">
+<meta name="citation_author" content="Modi, Ashutosh">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_conference_title" content="IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)">
+<meta name="citation_firstpage" content="5383">
+<meta name="citation_lastpage" content="5396">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#overview">Skip to content</a>
+
+<nav class="nav" aria-label="Page sections"><div class="wrap">
+  <a href="#top">iSanketik</a>
+  <a href="#overview">Overview</a><a href="#tasks">Tasks</a><a href="#dataset">Dataset</a><a href="#languages">Languages</a><a href="#pose">Pose</a><a href="#benchmark">Results</a><a href="#resources">Resources</a><a href="#cite">Cite</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>iSanketik: Towards a Multi-Level Benchmark for Sign Language Processing</h1>
+  <p class="authors"><a href="https://sites.google.com/view/sanjeet-singh/about">Sanjeet Singh</a>, <span>Abhinav Joshi</span>, <span>Khushi Pujara*</span>, <span>Pokala Dattatreya*</span>, <span>Ashish Upadhyay</span>, <span><a href="https://ashutosh-modi.github.io">Ashutosh Modi</a>†</span></p>
+  <p>Indian Institute of Technology Kanpur (IIT Kanpur)</p>
+  <p class="small">*Equal contribution. †Corresponding author.</p>
+  <p class="venue">WACV 2027, oral presentation</p>
+  <div class="btns">
+      <a class="btn main" href="https://openaccess.thecvf.com/content/WACV2027/html/Singh_iSanketik_Towards_a_Multi-Level_Benchmark_for_Sign_Language_Processing_WACV_2027_paper.html">Paper</a>
+      <a class="btn" href="https://huggingface.co/datasets/Exploration-Lab/iSanketik">Dataset</a>
+      <a class="btn" href="https://github.com/Exploration-Lab/iSanketik">Code</a>
+      <a class="btn" href="#pose-downloads">Pose files</a>
+      <a class="btn" href="#cite">BibTeX</a>
+    </div>
+  <figure class="wide"><a href="assets/img/fig1-multimodality.png" title="Open full size"><img src="assets/img/fig1-multimodality.png" width="2271" height="525" alt="A signer conveys handshape, movement, facial expression, eye gaze, body posture, spatial reference and fingerspelling at the same time, while the written sentence I went to the market is a linear sequence of words."></a>
+  <figcaption><b>Figure 1.</b> Signing conveys meaning through several channels at once, while spoken and written language is sequential. Translation scores alone cannot show whether a model has learned these channels.</figcaption></figure>
+</div></header>
+
+<main>
+<noscript><p class="wrap" style="padding-top:24px">Some tables and charts on this page need JavaScript. The same figures are in the paper.</p></noscript>
+
+<section id="overview"><div class="wrap">
+  <div class="two"><div><h2>Abstract</h2><p>Unlike language processing for text-based languages, which has evolved through a diverse ecosystem of tasks spanning lexical, syntactic, and semantic understanding, Vision-based Languages, such as Sign Languages (SLs), remain predominantly centered around end-to-end sign-to-text translation or text-to-sign generation. While translation/generation has enabled initial progress, this narrow formulation limits the development and evaluation of broader sign language understanding capabilities from the perspective of various use-cases. The limitation is particularly pronounced since sign languages encode meaning beyond linear frame sequences via spatial grammar, multimodal simultaneity, and non-manual markers. To address this gap, we introduce iSanketik: a unified multimodal multilingual benchmark suite for Indian Sign Language (ISL) having various tasks spanning multiple levels: Lexical-level, Sentence-level, and Contextual-level, alongside a cross-lingual and auxiliary task. The tasks cover ISL-to-English and ISL-to-Hindi translation, Sign Language generation, lexical grounding through word presence prediction, discourse-level semantic classification, and other additional tasks that are specific to sign language processing. By introducing a structured task taxonomy for ISL, this work provides a foundation for developing more generalizable sign language processing systems.</p></div>
+  <div><h2>Contributions</h2><ul>
+        <li><b>A task taxonomy for sign language processing.</b> Nine tasks, grouped by use into lexical, sentence, contextual and cross-lingual. It is a practical framework, not a claim that sign languages have a strict hierarchy.</li>
+        <li><b>The largest unified ISL benchmark to date.</b> 233K ISL–English pairs (about 444 hours) and 48K ISL–Hindi pairs (about 71 hours), as video and pose.</li>
+        <li><b>Direct ISL–Hindi translation and generation.</b> To the authors’ knowledge, the first large-scale ISL–Hindi translation resource, with no English pivot.</li>
+        <li><b>Baselines for every task.</b> Standard models measured with metrics suited to each task, so the remaining gaps are visible.</li>
+      </ul><p class="note">The name joins “i” for Indian with <span lang="hi">सांकेतिक</span> (<i>Sanketik</i>). In Hindi, sign language is called <i>Sanketik Bhasha</i>.</p></div></div>
+</div></section>
+
+<section id="tasks"><div class="wrap">
+  <h2>Nine tasks for sign language processing</h2>
+  <p>Eight tasks sit at the lexical, sentence and contextual levels. The ninth works across sign languages. Inputs are RGB video or MediaPipe Holistic pose, and pose is the default for most baselines.</p>
+  <div style="margin-top:32px"><figure class="wide"><a href="assets/img/fig2-taxonomy.png" title="Open full size"><img src="assets/img/fig2-taxonomy.png" width="2303" height="1281" alt="Task taxonomy. Lexical level: sign language recognition, word presence prediction, fingerspelling detection. Sentence level: sign language translation and generation. Contextual level: topic modeling, co-reference resolution, sign emotion recognition. Cross-lingual: sign language identification."></a>
+  <figcaption><b>Figure 2.</b> The task taxonomy. It is a practical way to organize tasks, not a claim that sign languages follow a strict hierarchy.</figcaption></figure></div>
+</div></section>
+
+<section id="dataset"><div class="wrap">
+  <h2>Dataset</h2>
+  <p>Long-form ISL videos from six public sources, cut into sentence-level clips, checked by signers, and aligned with English or Hindi text.</p>
+  <div style="margin-top:32px"><figure class="wide"><a href="assets/img/fig3-pipeline.png" title="Open full size"><img src="assets/img/fig3-pipeline.png" width="2657" height="1480" alt="Four-stage pipeline: data acquisition, automated video processing, human validation, and final pose and task datasets."></a>
+  <figcaption><b>Figure 3.</b> How the dataset was built, from source videos to task-specific data.</figcaption></figure></div>
+  <div class="nums"><div><b>233,412</b><span>ISL–English training pairs, 444.70 hours</span></div><div><b>48,466</b><span>ISL–Hindi pairs, 71.65 hours</span></div><div><b>9</b><span>tasks, with 11 task and language settings</span></div><div><b>845 GB</b><span>of video, pose and annotations on Hugging Face</span></div></div>
+  <div class="sub"><h3>Splits for every task</h3>
+    <div class="scroll"><table><caption>Hours are approximate and overlap, because several tasks reuse the same videos. ISL–English hours cover the training set only.</caption>
+      <thead><tr><th>Task</th><th>Type</th><th class="n">Train</th><th class="n">Validation</th><th class="n">Test</th><th class="n">Hours</th></tr></thead><tbody id="t-tasks"></tbody></table></div></div>
+  <div class="sub">
+    <details><summary>Collection and processing steps</summary><div><ol>
+      <li><b>Collect.</b> Videos from <a href="https://islrtc.nic.in/">ISLRTC</a>, <a href="https://www.youtube.com/@ISHNews">ISH News</a>, <a href="https://www.youtube.com/@MBMVadodara">Mook Badhir Mandal</a>, <a href="https://www.youtube.com/@SignMediumm">SignMedium</a>, <a href="https://www.youtube.com/@HearAMillion">Hear a Million</a> and the <a href="https://www.youtube.com/@OrjetFoundation">Orjet Foundation</a>, with their permission.</li>
+      <li><b>Segment and crop.</b> Transcript timestamps define sentence clips. YOLOv11 tracks the signer and crops to hands, face and upper body. Clips with no transcript, no signer, failed pose or extreme length are dropped.</li>
+      <li><b>Verify.</b> ISL signers inspect the remaining clips and discard those with occlusion, truncation, poor lighting, incomplete signing or misaligned text.</li>
+      <li><b>Extract pose and label.</b> MediaPipe Holistic gives the keypoints. Each task then adds its own labels and splits. Sentence-level splits are made by source video.</li>
+    </ol></div></details>
+    <details><summary>Quality checks</summary><div>
+      <ul>
+        <li><b>Transcript alignment.</b> A Deaf annotator fluent in ISL and English translated 150 random clips without being asked to copy the transcript. BLEU-4 against the original transcripts is 61.73.</li>
+        <li><b>Emotion labels.</b> Cohen’s κ between the initial model labels and the signers’ check is 0.968. A Deaf signer separately matched the released label on 57 of 65 clips.</li>
+        <li><b>Co-reference pairs.</b> Only links scored above 0.95 were kept, and signers then removed pairs that did not match the signing.</li>
+      </ul></div></details>
+    <details><summary>Comparison with iSign and other datasets</summary><div>
+      <h4>Hours of continuous signing in Indian Sign Language resources</h4><div class="bars" id="c-hours" style="max-width:760px"></div>
+      <h4 style="margin-top:32px">Evaluation words missing from the training vocabulary</h4><p class="note">Lower is better. Both datasets use the same validation and test sets.</p><div class="bars" id="c-oov" style="max-width:760px"></div>
+      <h4 style="margin-top:32px">Datasets in other sign languages</h4><div class="scroll"><table><caption>As reported in Table 3 of the paper. The combined vocabulary covers all English and Hindi splits.</caption>
+      <thead><tr><th>Dataset</th><th>Year</th><th>Sign language</th><th class="n">Hours</th><th class="n">Videos</th><th class="n">Vocabulary</th><th class="n">Signers</th></tr></thead><tbody id="t-datasets"></tbody></table></div></div></details>
+  </div>
+</div></section>
+
+<section id="languages"><div class="wrap">
+  <h2>Languages</h2>
+  <p>iSanketik pairs Indian Sign Language with English and Hindi. The identification task adds seven more sign languages.</p>
+  <div class="two" style="margin-top:32px"><article class="lang" id="lang-english"><h3>English</h3>
+      <dl><dt>Training pairs</dt><dd>233,412</dd><dt>Validation pairs</dt><dd>5,653</dd><dt>Test pairs</dt><dd>6,069</dd><dt>Training video</dt><dd>444.70 hours</dd><dt>Average clip</dt><dd>6.85 seconds</dd><dt>Average sentence, training</dt><dd>9.55 words</dd><dt>Training vocabulary</dt><dd>42,941</dd><dt>Source channels</dt><dd>6</dd></dl>
+      <p>The training set is more than 2.3 times the size of iSign’s and adds 12,219 new words. Validation and test sets are shared with iSign, so results can be compared directly.</p>
+      <p><a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/csv/Translation_Generation/English">Text and splits</a>, <a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/English_mp4">video</a>, <a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/English_pose">pose</a></p></article>
+  <article class="lang" id="lang-hindi"><h3>Hindi, <span lang="hi">हिन्दी</span></h3>
+      <dl><dt>Training pairs</dt><dd>40,205</dd><dt>Validation pairs</dt><dd>4,251</dd><dt>Test pairs</dt><dd>4,010</dd><dt>Total video</dt><dd>71.65 hours</dd><dt>Average clip</dt><dd>5.32 seconds</dd><dt>Average sentence, training</dt><dd>5.36 words</dd><dt>Training vocabulary</dt><dd>2,841</dd><dt>Source channels</dt><dd>3</dd></dl>
+      <p>Short, practical sentences translated directly between ISL and Hindi. Out-of-vocabulary rates are 11.20% on validation and 12.45% on test. The full vocabulary is 3,095 words.</p>
+      <p><a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/csv/Translation_Generation/Hindi">Text and splits</a>, <a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/Hindi_mp4">video</a>, <a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/Hindi_pose">pose</a></p></article></div>
+  <div class="sub"><h3>Eight sign languages in the identification task</h3>
+    <div class="scroll"><table><caption>399,540 samples drawn from existing corpora and passed through one pose pipeline. Bars show the total. Recall is the share of test clips identified correctly, from the paper’s confusion matrix.</caption>
+    <thead><tr><th>Sign language</th><th>Source</th><th class="n">Train</th><th class="n">Validation</th><th class="n">Test</th><th class="n">Total</th><th class="cellbar"></th><th class="n">Recall</th></tr></thead><tbody id="sls"></tbody></table></div>
+    <div style="margin-top:28px"><details><summary>How each source was prepared</summary><div><ul id="sls-notes"></ul></div></details></div></div>
+</div></section>
+
+<section id="pose"><div class="wrap">
+  <h2>Pose data</h2>
+  <p>Clips are also released as skeletons. Pose is less sensitive to background and lighting, cheaper to train on, and does not rely on the signer’s appearance.</p>
+  <div style="margin-top:32px"><div class="film" id="film-pose"></div><p class="note">“Now on the 10th November 2022, India is set to play England in the semi-final.” Eight frames from a 199-frame pose sequence in the dataset: body in blue, left hand in green, right hand in orange, face in red.</p></div>
+  <div class="two sub">
+    <div><h3>From video to keypoints</h3>
+      <ol>
+        <li>MediaPipe Holistic extracts body, hand and face landmarks from each cropped clip. The released scripts read one <code>.pose</code> file per clip with the <code>pose_format</code> library.</li>
+        <li>Each body part is normalized by its own reference: shoulder width for the body, the knuckle span from index to little finger for each hand, and two fixed landmarks for the face.</li>
+        <li>Frames with missing keypoints are replaced by the nearest complete frame with confidence above 0.8.</li>
+        <li>Only x and y are kept, then scaled to the range −1 to 1 over the clip.</li>
+        <li>For translation, sequences are sampled every 5 frames, up to 80 frames.</li>
+      </ol>
+      <p class="note">Steps 2 to 4 describe <a href="https://github.com/Exploration-Lab/iSanketik/blob/main/Sentence-Level/Sign-Language-Translation/create_shards.py">create_shards.py</a>, used for translation. The generation model has its own data loader.</p></div>
+    <div><h3>Which keypoints the models see</h3>
+      <p><b>Translation and classification:</b> 76 points, 152 values per frame</p>
+      <div class="stack" role="img" aria-label="21 left hand, 21 right hand, 11 upper body, 23 face points"><span style="flex:21">Left hand 21</span><span style="flex:21">Right hand 21</span><span style="flex:11">Body 11</span><span style="flex:23">Face 23</span></div>
+      <p><b>Generation:</b> 95 points, 190 values per frame</p>
+      <div class="stack" role="img" aria-label="21 left hand, 21 right hand, 23 upper body, 30 face points"><span style="flex:21">Left hand 21</span><span style="flex:21">Right hand 21</span><span style="flex:23">Body 23</span><span style="flex:30">Face 30</span></div>
+      <p class="key">Face points cover eyebrows, eyes, lips and nose. Counts are taken from the released code. Topic modeling uses its own input of 522 values per frame.</p></div>
+  </div>
+  <div class="sub" id="pose-downloads"><h3>Download pose and video</h3>
+    <div class="scroll"><table><thead><tr><th>Folder on Hugging Face</th><th>Contents</th><th class="n">Files</th><th class="n">Size</th></tr></thead><tbody>
+      <tr><td class="name"><a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/English_pose">English_pose</a></td><td>Pose for ISL–English</td><td class="n">20 zip files</td><td class="n">617.4 GB</td></tr>
+      <tr><td class="name"><a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/Hindi_pose">Hindi_pose</a></td><td>Pose for ISL–Hindi</td><td class="n">2 zip files</td><td class="n">61.3 GB</td></tr>
+      <tr><td class="name"><a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/English_mp4">English_mp4</a></td><td>Video for ISL–English</td><td class="n">5 zip files</td><td class="n">158.8 GB</td></tr>
+      <tr><td class="name"><a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/Hindi_mp4">Hindi_mp4</a></td><td>Video for ISL–Hindi</td><td class="n">1 zip file</td><td class="n">7.3 GB</td></tr>
+    </tbody></table></div>
+    <p style="margin-top:22px">To fetch one folder without the rest:</p>
+    <div class="code"><button class="copy" type="button">Copy</button><pre>from huggingface_hub import snapshot_download
+
+snapshot_download(
+    "Exploration-Lab/iSanketik",
+    repo_type="dataset",
+    allow_patterns="Hindi_pose/*",
+    local_dir="iSanketik",
+)</pre></div>
+  </div>
+</div></section>
+
+<section id="benchmark"><div class="wrap">
+  <h2>Results</h2>
+  <p>Telling sign languages apart is nearly solved. Naming a sign from one example, translating to Hindi, and reading reference or emotion from pose are not.</p>
+  <div class="scroll"><table><caption>Baselines on the test sets. Accuracy, F1, BLEU and ROUGE are percentages. Lower is better for MPJPE and DTW. Topic modeling has no test split.</caption>
+    <thead><tr><th>Task</th><th>Model</th><th>Scores</th></tr></thead><tbody id="t-results"></tbody></table></div>
+
+  <div class="sub"><h3>Task details</h3><p>Open a task for its data, model, settings and full scores.</p><div class="tasks">
+    <details class="task" id="task-slr"><summary>Sign language recognition<small>39.45% top-5</small></summary><div>
+    <div class="two"><p>Name the word shown in an isolated sign video. The 5,033 videos come from the ISLRTC dictionary, about 1.1 per word: 3,872 words have one video, 417 have two and 109 have three. One video of each three-video word is held out for testing.</p>
+    <p>Each video becomes a 1,024-value I3D feature vector, and the nearest training video by cosine similarity gives the label. The right word is in the top five for 39.45% of queries.</p></div></div></details>
+    <details class="task" id="task-wpp"><summary>Word presence prediction<small>82.38% accuracy</small></summary><div>
+    <div class="two"><p>Decide whether an isolated dictionary sign occurs in a continuous clip. The 28,258 pairs combine ISLRTC signs with ISH News clips of 2 to 30 seconds and 4 to 8 words, balanced one to one between present and absent.</p>
+    <p>The shared encoder embeds the sign and the sentence, and the head compares them. Batch size 128, with 10 epochs for the head and 190 for full fine-tuning.</p></div></div></details>
+    <details class="task" id="task-fsd"><summary>Fingerspelling detection<small>79.57% accuracy</small></summary><div>
+    <div class="two"><p>Decide whether a clip contains any fingerspelling. spaCy flagged sentences with names, acronyms, abbreviations and technical terms, and reviewers then watched each candidate. The set has 13,943 clips.</p>
+    <p>Shared encoder with a classification head on the pooled sequence. Batch size 256, 100 epochs.</p></div></div></details>
+    <details class="task" id="task-slt"><summary>Sign language translation<small>4.20 BLEU-4 English, 1.53 Hindi</small></summary><div>
+    <div class="two"><p>A BERT-style encoder reads the pose sequence and a GPT-2-style decoder writes the text. The decoder is frozen for the first 10 epochs so the encoder can learn pose first. Training uses R-Drop, label smoothing of 0.1 and beam search with width 3.</p>
+    <p>Trained on iSanketik-English, the model improves on the iSign-trained model for every test metric, including BLEU-4 from 3.66 to 4.20. Hindi is harder: the corpus is smaller, sentences are shorter, and there is almost no earlier large-scale baseline.</p></div>
+    <div class="scroll"><table><thead><tr><th>Trained on</th><th>Split</th><th class="n">BLEU-1</th><th class="n">BLEU-2</th><th class="n">BLEU-3</th><th class="n">BLEU-4</th><th class="n">SacreBLEU</th><th class="n">ROUGE-L</th></tr></thead><tbody id="t-translation"></tbody></table></div>
+    <details><summary>Example translations</summary><div class="scroll"><table><caption>Test sentences from the model trained on iSanketik-English, printed as in the paper.</caption><thead><tr><th style="width:50%">Reference</th><th>Prediction</th></tr></thead><tbody id="t-examples"></tbody></table></div></details>
+    <details><summary>Training settings</summary><div class="scroll"><table><thead><tr><th>Setting</th><th class="n">English</th><th class="n">Hindi</th></tr></thead><tbody>
+      <tr><td class="name">Encoder and decoder layers</td><td class="n">4 and 4</td><td class="n">2 and 2</td></tr><tr><td class="name">Attention heads</td><td class="n">8</td><td class="n">4</td></tr><tr><td class="name">Tokenizer vocabulary</td><td class="n">10,000</td><td class="n">4,000</td></tr><tr><td class="name">Batch size</td><td class="n">512</td><td class="n">256</td></tr><tr><td class="name">Hidden size</td><td class="n">512</td><td class="n">512</td></tr><tr><td class="name">Learning rate</td><td class="n">2e-4</td><td class="n">2e-4</td></tr><tr><td class="name">Dropout</td><td class="n">0.15</td><td class="n">0.15</td></tr><tr><td class="name">Weight decay</td><td class="n">0.05</td><td class="n">0.05</td></tr><tr><td class="name">Epochs</td><td class="n">150</td><td class="n">150</td></tr><tr><td class="name">Maximum frames and output tokens</td><td class="n">80 and 40</td><td class="n">80 and 40</td></tr></tbody></table></div></details></div></details>
+    <details class="task" id="task-slg"><summary>Sign language generation<small>0.469 MPJPE English, 0.53 Hindi</small></summary><div>
+    <div class="two"><p>Generation runs in two stages. A variational autoencoder compresses pose sequences fourfold in time into a 128-value latent. A 16-block diffusion transformer with about 120 million parameters then generates that latent from text by rectified flow matching.</p>
+    <p>Text conditioning comes from Flan-T5 base for English and IndicBERT for Hindi. A small network predicts the sequence length. Sampling takes 50 midpoint steps with a guidance scale of 5.0.</p></div>
+    <h4>Reference pose, 199 frames</h4><div class="film" id="film-gt"></div>
+    <h4>Generated pose, 140 frames</h4><div class="film" id="film-gen"></div>
+    <p>“Now on the 10th November 2022, India is set to play England in the semi-final.” The model keeps both hands active in a natural signing space, but finger shapes are less distinct and the sequence is too short.</p>
+    <div class="scroll" style="max-width:640px"><table><thead><tr><th>Trained on</th><th class="n">MPJPE ↓</th><th class="n">DTW ↓</th></tr></thead><tbody id="t-generation"></tbody></table></div>
+    <p class="note" style="margin-top:12px">Both metrics are computed in normalized pose space and have no physical unit. They compare motion with a single reference and do not show whether the meaning is correct.</p></div></details>
+    <details class="task" id="task-topic"><summary>Topic modeling<small>0.515 Silhouette</small></summary><div>
+    <div class="two"><p>Clips from the same source video are joined into 15,690 long sequences and clustered by pose alone. A 6-layer Transformer trained with MoCo v2 gives each video a 256-value embedding, and BERTopic forms 28 topics. Gemini 2.5 Flash suggested the topic names from the English text, with manual correction.</p>
+    <p>Clusters are compact, with a Silhouette score of 0.515 and a Davies–Bouldin index of 0.692. They agree only weakly with the text: Spearman ρ is 0.250 over 2,000 video pairs. Cluster scores exclude videos marked as noise.</p></div>
+    <h4>Videos in each topic group</h4><div class="bars" id="c-topics"></div>
+    <details><summary>All 28 topics</summary><div class="scroll" style="max-width:640px"><table><thead><tr><th class="n">ID</th><th>Topic</th><th class="n">Videos</th></tr></thead><tbody id="t-topics"></tbody></table></div></details></div></details>
+    <details class="task" id="task-coref"><summary>Co-reference resolution<small>66.16% accuracy</small></summary><div>
+    <div class="two"><p>Decide whether a later clip refers to something introduced in an earlier clip of the same video. LingMessCoref proposed links from English transcripts of ISH News, and signers checked them against the video. The set has 68,622 positive and 68,937 negative pairs, split by source video.</p>
+    <p>The shared encoder embeds both clips. Batch size 512, 200 epochs. Accuracy of 66.16% is above chance but far from reliable. Labels start from text, so they do not fully annotate how ISL uses space to refer.</p></div></div></details>
+    <details class="task" id="task-emotion"><summary>Sign emotion recognition<small>38.31% macro-F1</small></summary><div>
+    <div class="two"><div><p>Assign one of nine emotions to a clip. Gemini 2.5 Flash labeled the English translations in context, and signers then checked each video for facial expression, head tilt and posture. Uncertain and conflicting items were removed, leaving 77,475 clips.</p>
+    <p>Shared encoder, batch size 512, 150 epochs. Neutral makes up 55.9% of the data, so 57.34% accuracy is only slightly above always answering “Neutral”. Macro-F1 of 38.31% is the more useful score.</p>
+    <p class="note">Labels are approximate and start from translations. They are not claims about what a signer felt.</p></div>
+    <div><h4>Clips per emotion</h4><div class="bars" id="c-emotion"></div></div></div>
+    <details><summary>Confusion matrix on the test set</summary><div class="scroll"><p class="key">Rows are true labels and columns are predictions. Each cell is the <b>percentage of that row</b>. Hover for counts.</p><div class="heat" id="h-emotion" style="min-width:700px"></div></div></details></div></details>
+    <details class="task" id="task-sli"><summary>Sign language identification<small>97.94% accuracy</small></summary><div>
+    <div class="two"><p>Identify which of eight sign languages is being used, from pose alone. The baseline is a 4-layer Transformer encoder with 256 hidden units, 8 attention heads and masked mean pooling, reading up to 80 frames.</p>
+    <p>It reaches 97.94% test accuracy. The authors treat the task as a check on the pose pipeline and on dataset artifacts, since each language comes from different source corpora. American Sign Language is confused most often, mainly with ISL and BSL.</p></div>
+    <div class="scroll"><p class="key">Test set. Rows are true languages and columns are predictions. Each cell is the <b>percentage of that row</b>. Hover for counts.</p><div class="heat" id="h-sli"></div></div>
+    <details><summary>Training settings</summary><div><p>AdamW with a peak learning rate of 3e-4, weight decay 0.01, 5% warmup then cosine decay, batch size 1,024, label smoothing 0.1, dropout 0.1, up to 150 epochs with early stopping on macro-F1 (patience 7), EMA decay 0.9999, mixed precision, seed 42.</p></div></details></div></details>
+    <details id="encoder"><summary>Shared classification encoder</summary><div>
+    <div class="two"><p>Word presence, fingerspelling, co-reference and emotion share a 4-layer BERT-style encoder with 512 hidden units and 8 attention heads. It is first trained for ISL-to-English translation. For each task, a new head trains alone for 10 epochs, then the whole network is fine-tuned with a lower learning rate for the encoder.</p>
+    <p>Tasks that compare two clips join their embeddings as <code>[a; b; |a−b|; a⊙b]</code>, a 2,048-value vector passed to the head. Optimization uses AdamW with learning rates of 1e-4 for the head and 1e-5 for the encoder, weight decay 0.01 and label smoothing 0.1.</p></div>
+    <div class="scroll"><table><thead><tr><th>Classification task</th><th class="n">Validation accuracy</th><th class="n">Validation macro-F1</th><th class="n">Test accuracy</th><th class="n">Test macro-F1</th></tr></thead><tbody id="t-class"></tbody></table></div>
+    <p class="note" style="margin-top:12px">Language identification uses a separate encoder, described in its own row above.</p></div></details>
+  </div></div>
+  <div class="sub"><h3>Limitations</h3>
+    <div class="two"><ul><li>Most tasks cover Indian Sign Language from a limited set of public sources, and do not represent all regional variation in India.</li><li>Topic, co-reference and emotion labels start from English text, so they can miss meaning carried only by the signing.</li></ul>
+    <ul><li>Pose keypoints lose some detail in finger shape and facial expression.</li><li>Role shift, turn-taking, pragmatics, retrieval, summarization and dialogue are not evaluated yet.</li></ul></div></div>
+</div></section>
+
+<section id="resources"><div class="wrap">
+  <h2>Resources</h2>
+  <div class="scroll"><table><tbody>
+    <tr><td class="name"><a href="https://openaccess.thecvf.com/content/WACV2027/html/Singh_iSanketik_Towards_a_Multi-Level_Benchmark_for_Sign_Language_Processing_WACV_2027_paper.html">Paper</a></td><td>CVF Open Access, WACV 2027 proceedings, pages 5383–5396</td></tr>
+    <tr><td class="name"><a href="https://github.com/Exploration-Lab/iSanketik">Code</a></td><td>GitHub: preprocessing, training and evaluation for the nine tasks</td></tr>
+    <tr><td class="name"><a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik">Dataset</a></td><td>Hugging Face: video, pose and annotations, open without an access request</td></tr>
+    <tr><td class="name"><a href="https://huggingface.co/datasets/Exploration-Lab/iSign">iSign dataset</a></td><td>The earlier 2024 benchmark, which shares validation and test sets with iSanketik-English</td></tr>
+  </tbody></table></div>
+
+  <div class="sub"><h3>Load the annotations</h3>
+    <div class="code"><button class="copy" type="button">Copy</button><pre>from datasets import load_dataset
+
+# ISL to English translation and generation
+english = load_dataset("Exploration-Lab/iSanketik", "translation_english")
+
+# Any other task: use a configuration name from the table below
+emotion = load_dataset("Exploration-Lab/iSanketik", "emotion")</pre></div>
+    <p class="note" style="margin-top:12px">These configurations load text, labels and splits. Video and pose are in separate <a href="#pose-downloads">zip files</a>. Use the released splits, since a random split of clips would leak videos between training and test.</p>
+  </div>
+
+  <div class="sub"><h3>Data and code for each task</h3>
+    <div class="scroll"><table><thead><tr><th>Task</th><th>Hugging Face configuration</th><th>Code</th><th>What the code covers</th></tr></thead><tbody>
+      <tr><td class="name">Recognition</td><td><code>sign_language_recognition</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Lexical-Level/Sign-Language-Recognition">Sign-Language-Recognition</a></td><td>I3D feature extraction, retrieval and evaluation</td></tr>
+      <tr><td class="name">Word presence</td><td><code>word_presence</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Lexical-Level/Word-Presence-Prediction">Word-Presence-Prediction</a></td><td>Fine-tuning from the translation encoder</td></tr>
+      <tr><td class="name">Fingerspelling</td><td><code>fingerspelling</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Lexical-Level/Fingerspelling-Detection">Fingerspelling-Detection</a></td><td>Fine-tuning from the translation encoder</td></tr>
+      <tr><td class="name">Translation</td><td><code>translation_english</code><br><code>translation_hindi</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Sentence-Level/Sign-Language-Translation">Sign-Language-Translation</a></td><td>Pose preprocessing, data loaders, training for English and Hindi, BLEU</td></tr>
+      <tr><td class="name">Generation</td><td>Same as translation</td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Sentence-Level/Sign-Language-Generation">Sign-Language-Generation</a></td><td>Pose VAE (phase 1) and diffusion transformer (phase 2)</td></tr>
+      <tr><td class="name">Topic modeling</td><td>File <a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/csv/Topic_Modelling">Topic_Modelling.csv</a></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Semantic-Level/Topic-Modeling">Topic-Modeling</a></td><td>Pose encoder training, embeddings, checkpoint selection, BERTopic</td></tr>
+      <tr><td class="name">Co-reference</td><td><code>coreference</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Semantic-Level/Coreference-Resolution">Coreference-Resolution</a></td><td>Pair construction, preprocessing, fine-tuning</td></tr>
+      <tr><td class="name">Emotion</td><td><code>emotion</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Semantic-Level/Sign-Emotion-Recognition">Sign-Emotion-Recognition</a></td><td>Preprocessing, fine-tuning</td></tr>
+      <tr><td class="name">Identification</td><td>Not on Hugging Face</td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Multi-Lingual-and-Auxiliary-tasks/Sign-Language-Identification">Sign-Language-Identification</a></td><td>Training and evaluation</td></tr>
+    </tbody></table></div></div>
+
+  <div class="sub" id="availability"><h3>What is available now</h3>
+    <div class="scroll"><table><caption>Checked on 30 December 2026.</caption><thead><tr><th>Resource</th><th>Status</th><th>Details</th></tr></thead><tbody>
+      <tr><td class="name">ISL–English and ISL–Hindi video and pose</td><td><span class="yes">Available</span></td><td>Hugging Face, no access request needed</td></tr>
+      <tr><td class="name">Labels and splits for eight tasks</td><td><span class="yes">Available</span></td><td>CSV files on Hugging Face</td></tr>
+      <tr><td class="name">Code for all nine tasks</td><td><span class="yes">Available</span></td><td>GitHub</td></tr>
+      <tr><td class="name">Language identification data</td><td><span class="no">Not yet public</span></td><td>No files in the Hugging Face release. BOBSL media will not be redistributed and must be requested from its maintainers.</td></tr>
+      <tr><td class="name">Trained model weights</td><td><span class="no">Not yet public</span></td><td>No iSanketik models are listed on the lab’s Hugging Face page</td></tr>
+      <tr><td class="name">arXiv preprint</td><td><span class="no">None found</span></td><td>Use the proceedings version</td></tr>
+    </tbody></table></div></div>
+
+  <div class="sub two">
+    <div><h3>License and terms</h3>
+      <p>For non-commercial research only. The dataset card on Hugging Face states <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. The paper and the GitHub README state <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Terms of the original sources also apply. Ask the authors before sharing a modified version of the data.</p></div>
+    <div><h3>Ethics</h3>
+      <p>Source owners gave permission to redistribute the processed research data. Signers may be identifiable in the videos, so follow the source terms. The dataset and taxonomy were designed in consultation with experts in ISL linguistics.</p></div>
+  </div>
+</div></section>
+
+<section id="cite"><div class="wrap">
+  <h2>Cite iSanketik</h2>
+  <div class="code"><button class="copy" type="button">Copy BibTeX</button><pre>@InProceedings{Singh_2027_WACV,
+    author    = {Singh, Sanjeet and Joshi, Abhinav and Pujara, Khushi and
+                 Dattatreya, Pokala and Upadhyay, Ashish and Modi, Ashutosh},
+    title     = {iSanketik: Towards a Multi-Level Benchmark for Sign Language Processing},
+    booktitle = {Proceedings of the IEEE/CVF Winter Conference on
+                 Applications of Computer Vision (WACV)},
+    month     = {January},
+    year      = {2027},
+    pages     = {5383-5396}
+}</pre></div>
+  <p style="margin-top:20px">If you use the shared validation and test sets, please also cite <a href="https://aclanthology.org/2024.findings-acl.643/">iSign (Findings of ACL 2024)</a>.</p>
+
+  <div class="sub two">
+    <div><h3>See the talk</h3><p>Thursday 7 January 2027, 11:00 AM EST, at WACV 2027. <a href="https://wacv.thecvf.com/virtual/2027/session/2817">Oral Session 3H, Video: Sign Language, Tracking &amp; Activity Benchmarks</a>, Grand Ballroom Salon VIII.</p>
+    <h3 style="margin-top:32px">Contact</h3><p>For questions about the data or code, <a href="https://github.com/Exploration-Lab/iSanketik/issues">open an issue on GitHub</a>. For anything else, write to the corresponding author, Ashutosh Modi, at <a href="mailto:ashutoshm@cse.iitk.ac.in">ashutoshm@cse.iitk.ac.in</a>, or to Sanjeet Singh at <a href="mailto:sanjeet@cse.iitk.ac.in">sanjeet@cse.iitk.ac.in</a>.</p></div>
+    <div><h3>Acknowledgements</h3><p>The authors thank the anonymous reviewers and the meta-reviewer, the source organizations and content creators, and the ISL signers and Deaf annotators who verified the data.</p>
+    <p>This work was partially supported by the Research-I Foundation of the Department of CSE at IIT Kanpur, and by the Anusandhan National Research Foundation (ANRF) under Grant No. ANRF/ARG/2025/009207/ENS.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p><a href="https://exploration-lab.github.io/about">Exploration Lab</a>, IIT Kanpur</p><p>Last updated 30 December 2026. <a href="https://github.com/Exploration-Lab/iSanketik-webpage">Source of this page</a></p></div></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
