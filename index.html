@@ -57,8 +57,7 @@
   <div><h2>Contributions</h2><ul>
         <li><b>A task taxonomy for sign language processing.</b> Nine tasks, grouped by use into lexical, sentence, contextual and cross-lingual. It is a practical framework, not a claim that sign languages have a strict hierarchy.</li>
         <li><b>The largest unified ISL benchmark to date.</b> 233K ISL–English pairs (about 444 hours) and 48K ISL–Hindi pairs (about 71 hours), as video and pose.</li>
-        <li><b>Direct ISL–Hindi translation and generation.</b> To the authors’ knowledge, the first large-scale ISL–Hindi translation resource, with no English pivot.</li>
-        <li><b>Baselines for every task.</b> Standard models measured with metrics suited to each task, so the remaining gaps are visible.</li>
+        <li><b>Baselines for every task.</b> Standard models measured with metrics suited to each task.</li>
       </ul><p class="note">The name joins “i” for Indian with <span lang="hi">सांकेतिक</span> (<i>Sanketik</i>). In Hindi, sign language is called <i>Sanketik Bhasha</i>.</p></div></div>
 </div></section>
 
@@ -237,28 +236,6 @@ emotion = load_dataset("Exploration-Lab/iSanketik", "emotion")</pre></div>
     <p class="note" style="margin-top:12px">These configurations load text, labels and splits. Video and pose are in separate <a href="#pose-downloads">zip files</a>. Use the released splits, since a random split of clips would leak videos between training and test.</p>
   </div>
 
-  <div class="sub"><h3>Data and code for each task</h3>
-    <div class="scroll"><table><thead><tr><th>Task</th><th>Hugging Face configuration</th><th>Code</th><th>What the code covers</th></tr></thead><tbody>
-      <tr><td class="name">Recognition</td><td><code>sign_language_recognition</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Lexical-Level/Sign-Language-Recognition">Sign-Language-Recognition</a></td><td>I3D feature extraction, retrieval and evaluation</td></tr>
-      <tr><td class="name">Word presence</td><td><code>word_presence</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Lexical-Level/Word-Presence-Prediction">Word-Presence-Prediction</a></td><td>Fine-tuning from the translation encoder</td></tr>
-      <tr><td class="name">Fingerspelling</td><td><code>fingerspelling</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Lexical-Level/Fingerspelling-Detection">Fingerspelling-Detection</a></td><td>Fine-tuning from the translation encoder</td></tr>
-      <tr><td class="name">Translation</td><td><code>translation_english</code><br><code>translation_hindi</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Sentence-Level/Sign-Language-Translation">Sign-Language-Translation</a></td><td>Pose preprocessing, data loaders, training for English and Hindi, BLEU</td></tr>
-      <tr><td class="name">Generation</td><td>Same as translation</td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Sentence-Level/Sign-Language-Generation">Sign-Language-Generation</a></td><td>Pose VAE (phase 1) and diffusion transformer (phase 2)</td></tr>
-      <tr><td class="name">Topic modeling</td><td>File <a href="https://huggingface.co/datasets/Exploration-Lab/iSanketik/tree/main/csv/Topic_Modelling">Topic_Modelling.csv</a></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Semantic-Level/Topic-Modeling">Topic-Modeling</a></td><td>Pose encoder training, embeddings, checkpoint selection, BERTopic</td></tr>
-      <tr><td class="name">Co-reference</td><td><code>coreference</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Semantic-Level/Coreference-Resolution">Coreference-Resolution</a></td><td>Pair construction, preprocessing, fine-tuning</td></tr>
-      <tr><td class="name">Emotion</td><td><code>emotion</code></td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Semantic-Level/Sign-Emotion-Recognition">Sign-Emotion-Recognition</a></td><td>Preprocessing, fine-tuning</td></tr>
-      <tr><td class="name">Identification</td><td>Not on Hugging Face</td><td><a href="https://github.com/Exploration-Lab/iSanketik/tree/main/Multi-Lingual-and-Auxiliary-tasks/Sign-Language-Identification">Sign-Language-Identification</a></td><td>Training and evaluation</td></tr>
-    </tbody></table></div></div>
-
-  <div class="sub" id="availability"><h3>What is available now</h3>
-    <div class="scroll"><table><caption>Checked on 30 December 2026.</caption><thead><tr><th>Resource</th><th>Status</th><th>Details</th></tr></thead><tbody>
-      <tr><td class="name">ISL–English and ISL–Hindi video and pose</td><td><span class="yes">Available</span></td><td>Hugging Face, no access request needed</td></tr>
-      <tr><td class="name">Labels and splits for eight tasks</td><td><span class="yes">Available</span></td><td>CSV files on Hugging Face</td></tr>
-      <tr><td class="name">Code for all nine tasks</td><td><span class="yes">Available</span></td><td>GitHub</td></tr>
-      <tr><td class="name">Language identification data</td><td><span class="no">Not yet public</span></td><td>No files in the Hugging Face release. BOBSL media will not be redistributed and must be requested from its maintainers.</td></tr>
-      <tr><td class="name">Trained model weights</td><td><span class="no">Not yet public</span></td><td>No iSanketik models are listed on the lab’s Hugging Face page</td></tr>
-      <tr><td class="name">arXiv preprint</td><td><span class="no">None found</span></td><td>Use the proceedings version</td></tr>
-    </tbody></table></div></div>
 
   <div class="sub two">
     <div><h3>License and terms</h3>
